@@ -1,0 +1,24 @@
+import yfinance as yf 
+import matplotlib.pyplot as plt 
+
+#DATA til graferne
+#data=yf.download(["AAPL","^GSPC"], start="2024-01-01", end="2024-01-30") = selve dataet
+#["Close"][["AAPL","^GSPC"]] = her bestemmes hvilke kolonne, idet der er flere kolonner
+data =yf.download(["AAPL","^GSPC"], start="2024-01-01", end="2024-01-30")["Close"][["AAPL","^GSPC"]]
+
+#Idet starting point er langt fra hinanden : sætter vi basisniveau på 100
+#standard formel for basis år. Læg mærke til at basis år er start datoen fra ligne 5
+norm = (data / data.iloc[0]) * 100
+
+#DISPLAY: 1 (hvilke variable er med)
+#normal.index = basis år. Ved absolutte ændringer til sig selv = data.index
+plt.plot(norm.index, norm["AAPL"], label="APPLE")  
+plt.plot(norm.index, norm["^GSPC"], label="S&P500")   
+
+#DISPLAY: 2 (hvordan ser graferne ud)
+plt.title ("APPLE VS S&P500 BASE INDEX (01-01-2024 to 30-01-2024)")
+plt.xlabel("DATE")
+plt.ylabel("PRICE IN USD")
+plt.legend(loc="upper left")
+plt.grid (True)
+plt.show()
